@@ -4300,12 +4300,28 @@ async function executeApiTool(
  * Main function to start the server
  */
 async function main() {
-  // Set up StreamableHTTP transport
-  try {
-    await setupStreamableHttpServer(server, 3000);
-  } catch (error) {
-    console.error('Error setting up StreamableHTTP server:', error);
-    process.exit(1);
+  // Check if we should use stdio or http transport
+  const transport = process.argv.includes('--transport=stdio') || !process.argv.includes('--transport=streamable-http') 
+    ? new StdioServerTransport() 
+    : null;
+
+  if (transport) {
+    // Use stdio transport
+    try {
+      await server.connect(transport);
+      console.error('MCP Server running on stdio');
+    } catch (error) {
+      console.error('Error setting up stdio server:', error);
+      process.exit(1);
+    }
+  } else {
+    // Set up StreamableHTTP transport
+    try {
+      await setupStreamableHttpServer(server, 3000);
+    } catch (error) {
+      console.error('Error setting up StreamableHTTP server:', error);
+      process.exit(1);
+    }
   }
 }
 

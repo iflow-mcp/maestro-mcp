@@ -1,10 +1,12 @@
 {
-  "name": "bitcoin---merged-services-api",
+  "name": "@iflow-mcp/maestro-mcp",
   "version": "1.0.0",
   "description": "MCP Server generated from OpenAPI spec for bitcoin---merged-services-api",
-  "private": true,
   "type": "module",
   "main": "build/index.js",
+  "bin": {
+    "maestro-mcp": "build/index.js"
+  },
   "files": [
     "build",
     "src"
